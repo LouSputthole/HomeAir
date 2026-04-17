@@ -1,0 +1,8 @@
+[
+  { "name": "fan_speed", "currentValue": "2", "scope": "device" },
+  { "name": "mode", "currentValue": "manual", "scope": "device" },
+  { "name": "brightness", "currentValue": "3", "scope": "device" },
+  { "name": "child_lock", "currentValue": "0", "scope": "device" },
+  { "name": "night_mode", "currentValue": "0", "scope": "device" },
+  { "name": "filter_status", "currentValue": "12", "scope": "device" }
+]

@@ -1,0 +1,24 @@
+{
+  "state": {
+    "reported": {
+      "online": true,
+      "standby": false,
+      "fanspeed": 2,
+      "automode": false,
+      "nightmode": false,
+      "childlock": false,
+      "brightness": 3,
+      "filterusage": 15,
+      "sensors": {
+        "pm1": 4,
+        "pm2_5": 6,
+        "pm10": 8,
+        "voc": 120,
+        "tvoc": 0.45,
+        "temperature": 22.4,
+        "humidity": 41,
+        "wifirssi": -52
+      }
+    }
+  }
+}

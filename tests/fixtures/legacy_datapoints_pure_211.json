@@ -1,0 +1,6 @@
+{
+  "sensors": ["time", "pm", "pm10", "tmp", "hum", "co2", "voc", "allpollu"],
+  "datapoints": [
+    [1713350000, 7, 11, 22.1, 39, 620, 180, 24]
+  ]
+}

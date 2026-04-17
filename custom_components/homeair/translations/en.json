@@ -1,0 +1,62 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect your Blueair account",
+        "description": "Enter your Blueair app credentials.",
+        "data": {
+          "username": "Email",
+          "password": "Password",
+          "region": "Region"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter your Blueair password",
+        "data": { "password": "Password" }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid email or password",
+      "cannot_connect": "Could not reach Blueair servers",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This account is already set up",
+      "reauth_successful": "Re-authentication successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": { "poll_interval_seconds": "Poll interval (seconds)" }
+      }
+    }
+  },
+  "entity": {
+    "fan": {
+      "purifier": { "name": "Purifier" }
+    },
+    "sensor": {
+      "pm1": { "name": "PM1" },
+      "pm25": { "name": "PM2.5" },
+      "pm10": { "name": "PM10" },
+      "voc": { "name": "VOC" },
+      "tvoc": { "name": "tVOC" },
+      "co2": { "name": "CO2" },
+      "temperature": { "name": "Temperature" },
+      "humidity": { "name": "Humidity" },
+      "wifi_rssi": { "name": "Wi-Fi signal" },
+      "filter_life": { "name": "Filter life" }
+    },
+    "switch": {
+      "child_lock": { "name": "Child lock" },
+      "night_mode": { "name": "Night mode" }
+    },
+    "number": {
+      "led_brightness": { "name": "LED brightness" }
+    },
+    "button": {
+      "reset_filter": { "name": "Reset filter" }
+    }
+  }
+}
