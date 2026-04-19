@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Cart — Cellar Direct</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section style="padding: 3rem 0;">
+      <div class="wrap">
+        <span class="eyebrow">Your Cellar</span>
+        <h1 style="margin-bottom: 2rem;">Cart</h1>
+        <div id="root"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    ageGate();
+    renderHeader('');
+    renderFooter();
+
+    const root = document.getElementById('root');
+
+    function render() {
+      const items = Cart.items();
+      if (items.length === 0) {
+        root.innerHTML = `
+          <div class="empty">
+            <h2>Your cart is empty.</h2>
+            <p>Time to pick a bottle. <a href="catalog.html" style="color: var(--accent); text-decoration: underline;">Browse the cellar</a>.</p>
+          </div>`;
+        return;
+      }
+
+      const subtotal = Cart.subtotal();
+      const shippingEst = subtotal > 250 ? 0 : 35;
+      const dutiesEst = subtotal * 0.12;
+      const total = subtotal + shippingEst + dutiesEst;
+
+      root.innerHTML = `
+        <div class="cart-layout">
+          <div class="cart-items">
+            ${items.map(i => `
+              <div class="cart-item" data-id="${i.id}">
+                <div class="img" style="background-image: url('${i.image}')"></div>
+                <div>
+                  <div class="name">${i.name}</div>
+                  <div class="sub">${i.producer} · ${i.vintage} · ${i.region}, ${i.country}</div>
+                  <div class="controls">
+                    <div class="qty">
+                      <button class="dec">−</button>
+                      <span>${i.qty}</span>
+                      <button class="inc">+</button>
+                    </div>
+                    <button class="remove">Remove</button>
+                  </div>
+                </div>
+                <div class="line-price">${fmt(i.price * i.qty)}</div>
+              </div>`).join('')}
+          </div>
+          <aside class="summary">
+            <h3>Order Summary</h3>
+            <div class="line"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+            <div class="line"><span>Shipping (est.)</span><span>${shippingEst === 0 ? 'Free' : fmt(shippingEst)}</span></div>
+            <div class="line"><span>Duties &amp; Import (est.)</span><span>${fmt(dutiesEst)}</span></div>
+            <div class="line total"><span>Total</span><span>${fmt(total)}</span></div>
+            <a href="checkout.html" class="btn accent cta">Checkout</a>
+            <p class="note">Orders are placed with producers in weekly import cycles. Expect 4–6 weeks to delivery. You'll get tracking when your crate is on the vessel.</p>
+          </aside>
+        </div>`;
+
+      root.querySelectorAll('.cart-item').forEach(el => {
+        const id = el.dataset.id;
+        const cur = Cart.items().find(i => i.id === id);
+        el.querySelector('.inc').onclick = () => { Cart.setQty(id, cur.qty + 1); render(); };
+        el.querySelector('.dec').onclick = () => { Cart.setQty(id, cur.qty - 1); render(); };
+        el.querySelector('.remove').onclick = () => { Cart.remove(id); render(); };
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

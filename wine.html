@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wine — Cellar Direct</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section style="padding: 3rem 0;">
+      <div class="wrap" id="root"></div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">You Might Also Like</span>
+            <h2>From the same region</h2>
+          </div>
+        </div>
+        <div class="wine-grid" id="related"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    ageGate();
+    renderHeader('catalog');
+    renderFooter();
+
+    const id = qs('id');
+    const w = WINES.find(x => x.id === id);
+    const root = document.getElementById('root');
+
+    if (!w) {
+      root.innerHTML = `
+        <div class="empty">
+          <h2>That wine isn't in our cellar.</h2>
+          <p>Maybe it's been poured. <a href="catalog.html" style="color: var(--accent); text-decoration: underline;">Browse all wines</a>.</p>
+        </div>`;
+    } else {
+      document.title = `${w.name} — ${w.producer} — Cellar Direct`;
+      root.innerHTML = `
+        <div style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--muted);">
+          <a href="catalog.html">Cellar</a> / <a href="catalog.html?country=${encodeURIComponent(w.country)}">${w.country}</a> / ${w.region}
+        </div>
+        <div class="detail">
+          <div class="img" style="background-image: url('${w.image}')"></div>
+          <div>
+            <span class="eyebrow">${w.country} · ${w.region}</span>
+            <h1 style="margin-bottom: 0.25rem;">${w.name}</h1>
+            <div style="font-style: italic; color: var(--ink-soft); font-size: 1.1rem; margin-bottom: 0.5rem;">${w.producer}</div>
+            <div class="price">${fmt(w.price)}</div>
+            <p style="color: var(--ink-soft);">${w.notes}</p>
+
+            <div class="meta">
+              <div><span class="k">Vintage</span><span class="v">${w.vintage}</span></div>
+              <div><span class="k">Varietal</span><span class="v">${w.varietal}</span></div>
+              <div><span class="k">Bottle</span><span class="v">${w.bottleSize}</span></div>
+              <div><span class="k">ABV</span><span class="v">${w.abv}%</span></div>
+            </div>
+
+            <div class="buy-row">
+              <div class="qty">
+                <button id="minus">−</button>
+                <span id="qty">1</span>
+                <button id="plus">+</button>
+              </div>
+              <button class="accent" id="add">Add to Cart · <span id="line">${fmt(w.price)}</span></button>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--muted); margin-top: 1rem;">
+              ${w.stock > 12 ? 'In stock · ships in 4–6 weeks from producer.' :
+                w.stock > 0 ? `Only ${w.stock} allocated this cycle.` : 'Sold out for this cycle.'}
+            </div>
+
+            <div style="margin-top: 2rem;">
+              <span class="eyebrow">Pair with</span>
+              <div class="tags">
+                ${w.pairings.map(p => `<span class="tag">${p}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      let q = 1;
+      const qEl = document.getElementById('qty');
+      const lineEl = document.getElementById('line');
+      const updateLine = () => { qEl.textContent = q; lineEl.textContent = fmt(w.price * q); };
+      document.getElementById('plus').onclick = () => { if (q < w.stock) { q++; updateLine(); } };
+      document.getElementById('minus').onclick = () => { if (q > 1) { q--; updateLine(); } };
+      document.getElementById('add').onclick = () => {
+        Cart.add(w.id, q);
+        toast(`Added ${q} × ${w.name} to cart`);
+      };
+
+      // Related
+      const related = WINES.filter(x => x.id !== w.id && x.region === w.region).slice(0, 4);
+      const extras = WINES.filter(x => x.id !== w.id && x.country === w.country && x.region !== w.region).slice(0, 4 - related.length);
+      document.getElementById('related').innerHTML = [...related, ...extras].map(wineCard).join('');
+    }
+  </script>
+</body>
+</html>

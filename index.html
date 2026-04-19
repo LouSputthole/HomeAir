@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cellar Direct — Italian & French Wines, Vineyard Direct</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Italy &nbsp;·&nbsp; France &nbsp;·&nbsp; Direct to Your Door</div>
+        <h1>The best of the Old World,<br/>without leaving yours.</h1>
+        <p class="lede">We source directly from small-production Italian and French vineyards, handle the import, and ship to addresses across the United States. No middlemen. No markups disguised as retail.</p>
+        <div class="btns">
+          <a href="catalog.html" class="btn">Browse the Cellar</a>
+          <a href="request.html" class="btn ghost">Request a Specific Wine</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="value-props">
+          <div class="prop">
+            <div class="icon">🍇</div>
+            <h4>Vineyard Direct</h4>
+            <p>Every bottle sourced from the producer. No distributors, no grocery-aisle mystery.</p>
+          </div>
+          <div class="prop">
+            <div class="icon">🛃</div>
+            <h4>We Handle Import</h4>
+            <p>Customs, compliance, and the boring bits — we take care of them so you don't have to.</p>
+          </div>
+          <div class="prop">
+            <div class="icon">📦</div>
+            <h4>US Shipping</h4>
+            <p>Climate-controlled transit to your door. Adult signature required on delivery.</p>
+          </div>
+          <div class="prop">
+            <div class="icon">🔎</div>
+            <h4>Can't Find It? Ask.</h4>
+            <p>Name a wine, a vineyard, a vintage — we'll get a quote and source it for you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="regions">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Shop by Region</span>
+            <h2>Two countries. A thousand stories.</h2>
+          </div>
+          <a href="catalog.html" class="btn ghost">View All</a>
+        </div>
+        <div class="regions">
+          <a class="region-card" href="catalog.html?country=Italy&region=Tuscany">
+            <div class="bg" style="background-image: url('https://images.unsplash.com/photo-1533777324565-a040eb52facd?auto=format&fit=crop&w=1400&q=80')"></div>
+            <div class="label">
+              <span class="eyebrow">Italy</span>
+              <h3>Tuscany</h3>
+              <p>Sangiovese country — Chianti, Brunello, Super Tuscan.</p>
+            </div>
+          </a>
+          <a class="region-card" href="catalog.html?country=Italy&region=Piedmont">
+            <div class="bg" style="background-image: url('https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?auto=format&fit=crop&w=1400&q=80')"></div>
+            <div class="label">
+              <span class="eyebrow">Italy</span>
+              <h3>Piedmont</h3>
+              <p>Home of Barolo, Barbaresco, and the noble Nebbiolo.</p>
+            </div>
+          </a>
+          <a class="region-card" href="catalog.html?country=France&region=Bordeaux">
+            <div class="bg" style="background-image: url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1400&q=80')"></div>
+            <div class="label">
+              <span class="eyebrow">France</span>
+              <h3>Bordeaux</h3>
+              <p>Left bank classics and right bank Merlot-led blends.</p>
+            </div>
+          </a>
+          <a class="region-card" href="catalog.html?country=France&region=Burgundy">
+            <div class="bg" style="background-image: url('https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1400&q=80')"></div>
+            <div class="label">
+              <span class="eyebrow">France</span>
+              <h3>Burgundy</h3>
+              <p>Terroir-driven Pinot Noir and precise, mineral Chardonnay.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Featured</span>
+            <h2>This month's pours</h2>
+          </div>
+          <a href="catalog.html" class="btn ghost">See All Wines</a>
+        </div>
+        <div class="wine-grid" id="featured"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="request-split">
+          <div>
+            <span class="eyebrow">How it works</span>
+            <h2>From a cellar in Europe to yours.</h2>
+            <p style="color: var(--ink-soft); font-size: 1.05rem;">We maintain relationships with producers across Italy and France. When you place an order, we purchase directly from the vineyard on your behalf, consolidate the shipment, clear US customs, and deliver to your door.</p>
+          </div>
+          <div>
+            <ul>
+              <li><strong>1. Browse or request.</strong> Shop our curated catalog or ask us to source a specific bottle.</li>
+              <li><strong>2. Order &amp; pay.</strong> Transparent pricing — bottle cost plus our flat import margin.</li>
+              <li><strong>3. We place it.</strong> We buy from the vineyard, handle compliance, and consolidate with the next shipment.</li>
+              <li><strong>4. Climate-controlled transit.</strong> Vessel to port to doorstep, temperature-managed the whole way.</li>
+              <li><strong>5. Signature delivery.</strong> Typical lead time 4–6 weeks. Expedited options on request.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    ageGate();
+    renderHeader('');
+    renderFooter();
+
+    const featured = ['bar-2018', 'bur-2019', 'bol-2019', 'cha-nv'];
+    document.getElementById('featured').innerHTML =
+      featured.map(id => WINES.find(w => w.id === id)).filter(Boolean).map(wineCard).join('');
+  </script>
+</body>
+</html>

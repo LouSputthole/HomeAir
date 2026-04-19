@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Order Confirmed — Cellar Direct</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <div class="wrap">
+      <div class="confirm" id="root"></div>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    renderHeader('');
+    renderFooter();
+
+    const order = JSON.parse(sessionStorage.getItem('cellardirect.lastOrder') || 'null');
+    const root = document.getElementById('root');
+
+    if (!order) {
+      root.innerHTML = `
+        <h2>No recent order found.</h2>
+        <p style="margin-bottom: 2rem;">Your confirmation may have expired.</p>
+        <a href="catalog.html" class="btn">Back to the Cellar</a>`;
+    } else {
+      root.innerHTML = `
+        <div class="check">✓</div>
+        <h1>Grazie. Merci. Thank you.</h1>
+        <p style="color: var(--ink-soft); max-width: 36rem; margin: 0 auto;">
+          Your order is in. We'll place it with the producer${order.items.length > 1 ? 's' : ''} this week
+          and email <strong>${order.email}</strong> the moment your crate is on its way across the Atlantic.
+        </p>
+        <div class="order-no">Order · ${order.id}</div>
+
+        <div class="form-card" style="text-align: left; max-width: 520px; margin: 0 auto;">
+          <h3 style="margin-bottom: 1rem;">What's next</h3>
+          <ol style="padding-left: 1.2rem; color: var(--ink-soft); line-height: 1.7;">
+            <li>We purchase from the vineyard this week.</li>
+            <li>Your bottles consolidate with the next climate-controlled shipment.</li>
+            <li>US customs clearance — we handle the paperwork.</li>
+            <li>Final-mile delivery to your door (adult signature required).</li>
+          </ol>
+          <div style="border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1rem; font-size: 0.9rem;">
+            <div style="display:flex; justify-content: space-between;"><span style="color: var(--muted);">Total charged (auth)</span><strong>${fmt(order.total)}</strong></div>
+            <div style="display:flex; justify-content: space-between; margin-top: 0.35rem;"><span style="color: var(--muted);">Estimated delivery</span><span>4–6 weeks</span></div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2.5rem;">
+          <a href="catalog.html" class="btn">Continue Shopping</a>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

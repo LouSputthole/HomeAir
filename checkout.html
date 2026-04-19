@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout — Cellar Direct</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section style="padding: 3rem 0;">
+      <div class="wrap">
+        <span class="eyebrow">Final Step</span>
+        <h1 style="margin-bottom: 2rem;">Checkout</h1>
+        <div id="root"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    ageGate();
+    renderHeader('');
+    renderFooter();
+
+    const root = document.getElementById('root');
+    const items = Cart.items();
+
+    if (items.length === 0) {
+      root.innerHTML = `
+        <div class="empty">
+          <h2>Nothing to check out.</h2>
+          <p><a href="catalog.html" style="color: var(--accent); text-decoration: underline;">Add some wine</a> first.</p>
+        </div>`;
+    } else {
+      const subtotal = Cart.subtotal();
+      const shipping = subtotal > 250 ? 0 : 35;
+      const duties = subtotal * 0.12;
+      const total = subtotal + shipping + duties;
+
+      root.innerHTML = `
+        <form id="checkout" class="checkout-layout">
+          <div>
+            <div class="form-card">
+              <h3 style="margin-bottom: 1.25rem;">Contact</h3>
+              <div class="form-grid">
+                <div class="full">
+                  <label>Email</label>
+                  <input type="email" name="email" required />
+                </div>
+                <div class="full">
+                  <label>Phone (for customs contact)</label>
+                  <input type="tel" name="phone" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h3 style="margin-bottom: 1.25rem;">Shipping Address</h3>
+              <p style="font-size: 0.85rem; color: var(--muted); margin-top: -0.75rem; margin-bottom: 1.25rem;">
+                Adult signature (21+) required on delivery. US addresses only.
+              </p>
+              <div class="form-grid">
+                <div><label>First name</label><input name="first" required /></div>
+                <div><label>Last name</label><input name="last" required /></div>
+                <div class="full"><label>Street address</label><input name="addr1" required /></div>
+                <div class="full"><label>Apt / Suite (optional)</label><input name="addr2" /></div>
+                <div><label>City</label><input name="city" required /></div>
+                <div>
+                  <label>State</label>
+                  <select name="state" required>
+                    <option value="">Select…</option>
+                    ${['AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'].map(s => `<option>${s}</option>`).join('')}
+                  </select>
+                </div>
+                <div><label>ZIP</label><input name="zip" required pattern="[0-9]{5}" /></div>
+                <div><label>Country</label><input value="United States" disabled /></div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h3 style="margin-bottom: 1.25rem;">Payment</h3>
+              <p style="font-size: 0.85rem; color: var(--muted); margin-top: -0.75rem; margin-bottom: 1.25rem;">
+                Your card is authorized now and charged when your order ships from Europe.
+              </p>
+              <div class="form-grid">
+                <div class="full"><label>Card number</label><input name="cc" placeholder="1234 5678 9012 3456" required /></div>
+                <div><label>Expiry</label><input name="exp" placeholder="MM/YY" required /></div>
+                <div><label>CVC</label><input name="cvc" placeholder="123" required /></div>
+                <div class="full"><label>Name on card</label><input name="ccname" required /></div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h3 style="margin-bottom: 1.25rem;">Age Verification</h3>
+              <label style="display:flex; align-items:flex-start; gap: 0.75rem; text-transform: none; letter-spacing: normal; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.5;">
+                <input type="checkbox" name="age" required style="width: auto; margin-top: 0.2rem;" />
+                <span>I confirm I am 21 years of age or older, and understand that an adult signature will be required upon delivery.</span>
+              </label>
+            </div>
+          </div>
+
+          <aside class="summary">
+            <h3>Order Summary</h3>
+            ${items.map(i => `
+              <div class="line">
+                <span>${i.qty} × ${i.name}<br><span style="color: var(--muted); font-size: 0.8rem;">${i.producer}</span></span>
+                <span>${fmt(i.price * i.qty)}</span>
+              </div>`).join('')}
+            <div class="line" style="border-top: 1px solid var(--line); margin-top: 0.5rem; padding-top: 0.75rem;"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+            <div class="line"><span>Shipping</span><span>${shipping === 0 ? 'Free' : fmt(shipping)}</span></div>
+            <div class="line"><span>Duties &amp; Import</span><span>${fmt(duties)}</span></div>
+            <div class="line total"><span>Total</span><span>${fmt(total)}</span></div>
+            <button type="submit" class="btn accent cta">Place Order</button>
+            <p class="note">By placing this order you authorize Cellar Direct to purchase these wines on your behalf from the listed producers in Europe.</p>
+          </aside>
+        </form>`;
+
+      document.getElementById('checkout').addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const order = {
+          id: 'CD-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+          email: fd.get('email'),
+          name: `${fd.get('first')} ${fd.get('last')}`,
+          items: items.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+          total,
+          date: new Date().toISOString()
+        };
+        sessionStorage.setItem('cellardirect.lastOrder', JSON.stringify(order));
+        Cart.clear();
+        location.href = 'confirmation.html';
+      });
+    }
+  </script>
+</body>
+</html>

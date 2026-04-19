@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Custom Wine Request — Cellar Direct</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section style="padding: 4rem 0;">
+      <div class="wrap">
+        <div class="request-split">
+          <div>
+            <span class="eyebrow">Custom Request</span>
+            <h1>Have a specific bottle in mind?</h1>
+            <p style="color: var(--ink-soft); font-size: 1.05rem;">
+              If it's Italian or French and it's in a vineyard's cellar, we can usually get it.
+              Tell us what you're after — producer, vintage, bottle size — and we'll come back with
+              a quote, availability, and an estimated delivery window.
+            </p>
+            <ul>
+              <li>Response within 2 business days.</li>
+              <li>No obligation — quote first, decide later.</li>
+              <li>Minimum 3 bottles per request (can mix across wines).</li>
+              <li>Library vintages, large-format, and single-producer allocations all welcome.</li>
+            </ul>
+          </div>
+          <div class="form-card">
+            <h3 style="margin-bottom: 1.25rem;">Request a Quote</h3>
+            <form id="req" class="form-grid">
+              <div><label>Your name</label><input name="name" required /></div>
+              <div><label>Email</label><input type="email" name="email" required /></div>
+              <div class="full">
+                <label>Wine / producer</label>
+                <input name="wine" placeholder="e.g. Giacomo Conterno Monfortino Riserva" required />
+              </div>
+              <div><label>Vintage (if specific)</label><input name="vintage" placeholder="e.g. 2015" /></div>
+              <div><label>Quantity (bottles)</label><input type="number" name="qty" min="3" value="3" required /></div>
+              <div class="full">
+                <label>Bottle format</label>
+                <select name="format">
+                  <option>750ml</option>
+                  <option>1.5L (Magnum)</option>
+                  <option>3L (Double Magnum)</option>
+                  <option>Mixed / Don't know</option>
+                </select>
+              </div>
+              <div class="full">
+                <label>Notes</label>
+                <textarea name="notes" rows="4" placeholder="Occasion, budget, alternates you'd accept…"></textarea>
+              </div>
+              <div class="full">
+                <button type="submit" class="btn accent" style="width: 100%; justify-content: center;">Send Request</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    ageGate();
+    renderHeader('request');
+    renderFooter();
+
+    document.getElementById('req').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const req = Object.fromEntries(fd.entries());
+      const stored = JSON.parse(localStorage.getItem('cellardirect.requests') || '[]');
+      stored.push({ ...req, id: 'RQ-' + Math.random().toString(36).slice(2, 7).toUpperCase(), date: new Date().toISOString() });
+      localStorage.setItem('cellardirect.requests', JSON.stringify(stored));
+
+      e.target.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 2rem 1rem;">
+          <div class="check" style="width: 56px; height: 56px; font-size: 1.6rem; margin: 0 auto 1rem; background: var(--accent); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">✓</div>
+          <h3>Request received.</h3>
+          <p style="color: var(--ink-soft);">We'll reach out to <strong>${req.email}</strong> within 2 business days with a quote and availability.</p>
+        </div>`;
+    });
+  </script>
+</body>
+</html>

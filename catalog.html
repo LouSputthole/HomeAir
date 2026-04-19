@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shop the Cellar — Cellar Direct</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section style="padding: 3rem 0 1rem;">
+      <div class="wrap">
+        <span class="eyebrow">The Cellar</span>
+        <h1 style="margin-bottom: 0.5rem;">Shop All Wines</h1>
+        <p style="color: var(--ink-soft); max-width: 40rem;">Curated bottles from Italian and French producers we know personally. Prices include our flat import margin; shipping calculated at checkout.</p>
+      </div>
+    </section>
+
+    <section style="padding-top: 1rem;">
+      <div class="wrap">
+        <div class="filters">
+          <div>
+            <label for="f-country">Country</label>
+            <select id="f-country">
+              <option value="">All</option>
+              <option>Italy</option>
+              <option>France</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-region">Region</label>
+            <select id="f-region"><option value="">All</option></select>
+          </div>
+          <div>
+            <label for="f-varietal">Varietal</label>
+            <select id="f-varietal"><option value="">All</option></select>
+          </div>
+          <div>
+            <label for="f-price">Max price</label>
+            <select id="f-price">
+              <option value="">Any</option>
+              <option value="40">Under $40</option>
+              <option value="75">Under $75</option>
+              <option value="120">Under $120</option>
+              <option value="200">Under $200</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-sort">Sort</label>
+            <select id="f-sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="vintage-desc">Vintage: newest</option>
+              <option value="name">Name</option>
+            </select>
+          </div>
+          <div class="clear">
+            <span class="result-count" id="count">0 wines</span>
+            <button class="ghost" id="clear">Clear filters</button>
+          </div>
+        </div>
+
+        <div class="wine-grid" id="grid"></div>
+        <div id="empty" class="empty" style="display:none;">
+          <h2>No wines match those filters.</h2>
+          <p>Try broadening your search, or <a href="request.html" style="color: var(--accent); text-decoration: underline;">request a specific bottle</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    ageGate();
+    renderHeader('catalog');
+    renderFooter();
+
+    const $ = id => document.getElementById(id);
+    const fc = $('f-country'), fr = $('f-region'), fv = $('f-varietal'), fp = $('f-price'), fs = $('f-sort');
+    const grid = $('grid'), empty = $('empty'), count = $('count');
+
+    // Populate varietal dropdown from data
+    const varietals = [...new Set(WINES.map(w => w.varietal))].sort();
+    varietals.forEach(v => {
+      const o = document.createElement('option');
+      o.value = v; o.textContent = v;
+      fv.appendChild(o);
+    });
+
+    function refreshRegions() {
+      fr.innerHTML = '<option value="">All</option>';
+      const pool = fc.value ? WINES.filter(w => w.country === fc.value) : WINES;
+      [...new Set(pool.map(w => w.region))].sort().forEach(r => {
+        const o = document.createElement('option');
+        o.value = r; o.textContent = r;
+        fr.appendChild(o);
+      });
+    }
+
+    // Initial values from query string
+    const init = k => qs(k) || '';
+    fc.value = init('country'); refreshRegions();
+    fr.value = init('region');
+    fv.value = init('varietal');
+
+    function apply() {
+      let rows = WINES.slice();
+      if (fc.value) rows = rows.filter(w => w.country === fc.value);
+      if (fr.value) rows = rows.filter(w => w.region === fr.value);
+      if (fv.value) rows = rows.filter(w => w.varietal === fv.value);
+      if (fp.value) rows = rows.filter(w => w.price <= +fp.value);
+
+      switch (fs.value) {
+        case 'price-asc': rows.sort((a,b) => a.price - b.price); break;
+        case 'price-desc': rows.sort((a,b) => b.price - a.price); break;
+        case 'vintage-desc': rows.sort((a,b) => (b.vintage === 'NV' ? 0 : b.vintage) - (a.vintage === 'NV' ? 0 : a.vintage)); break;
+        case 'name': rows.sort((a,b) => a.name.localeCompare(b.name)); break;
+      }
+
+      count.textContent = `${rows.length} wine${rows.length === 1 ? '' : 's'}`;
+      grid.innerHTML = rows.map(wineCard).join('');
+      empty.style.display = rows.length === 0 ? 'block' : 'none';
+      grid.style.display = rows.length === 0 ? 'none' : '';
+    }
+
+    [fc, fr, fv, fp, fs].forEach(el => el.addEventListener('change', () => {
+      if (el === fc) refreshRegions();
+      apply();
+    }));
+
+    $('clear').onclick = () => {
+      [fc, fr, fv, fp].forEach(el => el.value = '');
+      fs.value = 'featured';
+      refreshRegions();
+      apply();
+    };
+
+    apply();
+  </script>
+</body>
+</html>
